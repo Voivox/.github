@@ -1,0 +1,23 @@
+name: M0 Org Health
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  org-health:
+    name: Org health
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Markdown hygiene
+        shell: pwsh
+        run: ./scripts/check-markdown.ps1
+      - name: Mermaid smoke
+        shell: pwsh
+        run: ./scripts/check-mermaid.ps1
